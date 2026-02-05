@@ -15,7 +15,10 @@ const app = express();
 connectDB();
 
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: [
+    'http://localhost:5173',
+    'https://carpet-cure-ten.vercel.app'  // Add your Vercel URL
+  ],
   credentials: true
 }));
 
