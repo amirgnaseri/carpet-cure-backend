@@ -4,31 +4,40 @@ const carpetSchema = new mongoose.Schema({
   client: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
-    required: true
+    required: true,
   },
   name: {
     type: String,
-    required: [true, 'Please add a carpet name'],
-    trim: true
+    required: [true, 'Please provide a carpet name'],
   },
-  images: [{ type: String }],
   size: {
-    width: { type: Number, required: true },
-    height: { type: Number, required: true },
-    unit: { type: String, enum: ['m', 'cm', 'ft'], default: 'm' }
-  },
-  color: String,
-  material: String,
-  condition: String,
-  notes: String,
-  currentStatus: {
     type: String,
-    enum: ['with-client', 'in-cleaning', 'ready', 'delivered'],
-    default: 'with-client'
-  }
-}, {
-  timestamps: true
+    enum: ['small', 'medium', 'large', 'xlarge'],
+    required: [true, 'Please provide a carpet size'],
+  },
+  color: {
+    type: String,
+    required: [true, 'Please provide a carpet color'],
+  },
+  material: {
+    type: String,
+    required: [true, 'Please provide carpet material'],
+  },
+  photo: {
+    type: String, // Base64 string or URL
+    default: null,
+  },
+  status: {
+    type: String,
+    enum: ['clean', 'pending', 'in-service'],
+    default: 'clean',
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now,
+  },
 });
 
 const Carpet = mongoose.model('Carpet', carpetSchema);
+
 export default Carpet;
